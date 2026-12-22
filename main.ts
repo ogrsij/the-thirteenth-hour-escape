@@ -1,13 +1,14 @@
 // THE THIRTEENTH HOUR — dossier builder for make.fun
 // Reads the game source and screenshots, emits a deterministic dossier.json.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function thirteenthCaps() {
   return { titleMax: 200, screenshotMaxBytes: 262144, dossierMaxBytes: 1572864 };
 }
 const caps = thirteenthCaps();
-const root = process.cwd();
+const root = process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(root, 'out');
 mkdirSync(outDir, { recursive: true });
 
